@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery – Choc o Lat</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .video-section {
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 32px;
+      margin-bottom: 40px;
+    }
+    .video-section h2 { font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--text-dark); margin-bottom:20px; text-align:center; }
+    .video-embed {
+      background: #1a2535;
+      border-radius: 10px;
+      aspect-ratio: 16/7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .video-embed .play-btn {
+      background: var(--gold);
+      color: var(--white);
+      border: none;
+      padding: 12px 28px;
+      border-radius: 25px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .recipe-card img { width:100%; height:180px; object-fit:cover; }
+    .recipe-card-body { padding:16px; }
+    .recipe-card-body h3 { font-size:1rem; font-weight:700; margin-bottom:6px; }
+    .recipe-card-body .desc { font-size:0.83rem; color:var(--text-light); margin-bottom:12px; }
+    .recipe-meta { display:flex; align-items:center; justify-content:space-between; font-size:0.78rem; color:var(--text-light); margin-bottom:12px; }
+    .recipe-meta span { display:flex; align-items:center; gap:4px; }
+
+    /* Chef tips */
+    .chefs-tips {
+      background: var(--brown-dark);
+      border-radius: 12px;
+      padding: 36px;
+      margin-top: 40px;
+      margin-bottom: 40px;
+    }
+    .chefs-tips h2 { font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--gold-light); text-align:center; margin-bottom:24px; }
+    .tips-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .tip-card { background:rgba(255,255,255,0.08); border-radius:10px; padding:20px; }
+    .tip-card h4 { color:var(--gold-light); font-size:0.92rem; font-weight:700; margin-bottom:8px; }
+    .tip-card p { color:rgba(255,255,255,0.75); font-size:0.84rem; line-height:1.6; }
+
+    @media(max-width:768px){ .tips-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">Choc o Lat</a>
+  <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="recipes.html" class="active">Gallery</a></li>
+    <li><a href="feedback.html">Feedback</a></li>
+    <li><a href="subscribe.html">Subscribe</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-header"><h1>Chocolate Gallery</h1></div>
+
+<div class="container section">
+  <div class="video-section">
+    <h2>Featured Chocolate Video</h2>
+    <div class="video-embed" id="video-container">
+      <div style="font-size:2.5rem">Video preview</div>
+      <strong style="color:rgba(255,255,255,0.9)">The Art of Chocolate Presentation</strong>
+      <span>Open the full video on a dedicated page embedded on our site.</span>
+      <button class="play-btn" onclick="playVideo()">▶ Open Video Page</button>
+      <p style="margin-top:12px; color:rgba(255,255,255,0.75); font-size:0.84rem;">The video will play on a new page with the embedded YouTube player.</p>
+    </div>
+  </div>
+  <div class="gallery-intro" style="margin-bottom:32px;">
+    <h2>Chocolate Gallery</h2>
+    <p style="max-width:720px; color:var(--text-mid); line-height:1.8;">
+      Browse our chocolate gallery to see premium boxes, truffles, bars, and seasonal collections crafted for every special moment.
+    </p>
+  </div>
+
+  <div class="grid-3" style="margin-bottom:24px; display:grid; grid-template-columns:repeat(3,1fr); gap:20px;">
+
+    <div class="card recipe-card">
+      <img src="../assets/signature-gift-box.jpg" alt="Signature Chocolate Gift Box" />
+      <div class="recipe-card-body">
+        <h3>Signature Gift Box</h3>
+        <p class="desc">A premium assortment of chocolates designed for gifting and special celebrations.</p>
+      </div>
+    </div>
+
+    <div class="card recipe-card">
+      <img src="../assets/truffle-collection.jpg" alt="Truffle Collection" />
+      <div class="recipe-card-body">
+        <h3>Truffle Collection</h3>
+        <p class="desc">Creamy truffles with rich ganache centers, handcrafted in small batches.</p>
+      </div>
+    </div>
+
+    <div class="card recipe-card">
+      <img src="../assets/chocolate-bar-selection.jpg" alt="Chocolate Bar Selection" />
+      <div class="recipe-card-body">
+        <h3>Chocolate Bar Selection</h3>
+        <p class="desc">Dark, milk, and white chocolate bars made from carefully selected cocoa beans.</p>
+      </div>
+    </div>
+
+    <div class="card recipe-card">
+      <img src="../assets/dessert-display.jpg" alt="Dessert Display" />
+      <div class="recipe-card-body">
+        <h3>Dessert Display</h3>
+        <p class="desc">A beautifully styled dessert spread featuring chocolate as the star ingredient.</p>
+      </div>
+    </div>
+
+    <div class="card recipe-card">
+      <img src="../assets/seasonal-treats.jpg" alt="Seasonal Treats" />
+      <div class="recipe-card-body">
+        <h3>Seasonal Treats</h3>
+        <p class="desc">Limited-edition seasonal boxes created for holidays and special occasions.</p>
+      </div>
+    </div>
+
+    <div class="card recipe-card">
+      <img src="../assets/celebration-range.jpg" alt="Celebration Range" />
+      <div class="recipe-card-body">
+        <h3>Celebration Range</h3>
+        <p class="desc">A curated gallery of celebration-ready chocolate products and gift ideas.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="chefs-tips">
+    <h2>Gallery Highlights</h2>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <h4>Premium Presentation</h4>
+        <p>Each gallery image shows our premium presentation and packaging for a polished look.</p>
+      </div>
+      <div class="tip-card">
+        <h4>Seasonal Style</h4>
+        <p>Enjoy our seasonal chocolate collections designed to suit every celebration.</p>
+      </div>
+      <div class="tip-card">
+        <h4>Handcrafted Quality</h4>
+        <p>All items are handcrafted with attention to detail for a luxurious chocolate experience.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><h3>Choc o Lat</h3><p>Premium handcrafted chocolates made with the finest ingredients.</p></div>
+    <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="products.html">Products</a></li><li><a href="about.html">About Us</a></li><li><a href="recipes.html">Gallery</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="footer-social"><h4>Connect With Us</h4><p>Follow us on social media</p><div class="social-icons"><a href="#"></a><a href="#"></a><a href="#"></a></div></div>
+  </div>
+  <div class="footer-bottom">© 2026 Choc o Lat. All rights reserved.</div>
+</footer>
+<script src="js/main.js"></script>
+<script>
+function playVideo() {
+  window.open('video.html', '_blank');
+}
+</script>
+</body>
+</html>
+
+

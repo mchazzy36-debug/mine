@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us – Choc o Lat</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .story-section {
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+    .story-text h2 { font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--text-dark); margin-bottom:16px; }
+    .story-text p { color:var(--text-mid); font-size:0.92rem; line-height:1.7; margin-bottom:12px; }
+    .story-img img { width:100%; border-radius:10px; height:280px; object-fit:cover; }
+
+    .values-grid { margin-bottom: 28px; }
+    .value-card { text-align:center; padding:32px 24px; }
+    .value-card .icon { font-size:2.4rem; margin-bottom:14px; }
+    .value-card h3 { font-family:'Playfair Display',serif; font-size:1.05rem; color:var(--gold); margin-bottom:10px; }
+    .value-card p { font-size:0.87rem; color:var(--text-mid); line-height:1.6; }
+
+    .team-section {
+      background: var(--white);
+      border-radius:14px;
+      box-shadow:var(--shadow);
+      padding:40px 36px;
+      margin-bottom:28px;
+    }
+    .team-section h2 { font-family:'Playfair Display',serif; font-size:1.5rem; text-align:center; color:var(--gold); margin-bottom:32px; }
+    .team-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; text-align:center; }
+    .team-avatar { width:80px; height:80px; border-radius:50%; background:var(--gold-light); display:flex; align-items:center; justify-content:center; font-size:2rem; margin:0 auto 14px; }
+    .team-card h4 { font-size:0.95rem; font-weight:700; color:var(--brown-dark); margin-bottom:4px; }
+    .team-card p { font-size:0.82rem; color:var(--text-light); }
+
+    /* External links */
+    .ext-links-section { background:var(--cream); border-radius:12px; padding:32px; margin-bottom:40px; }
+    .ext-links-section h2 { font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--text-dark); margin-bottom:18px; }
+    .ext-link-list { list-style:none; display:flex; flex-direction:column; gap:10px; }
+    .ext-link-list a { color:var(--brown-mid); font-weight:700; text-decoration:none; font-size:0.9rem; }
+    .ext-link-list a:hover { color:var(--gold); text-decoration:underline; }
+
+    @media(max-width:768px){
+      .story-section { grid-template-columns:1fr; }
+      .team-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">Choc o Lat</a>
+  <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="recipes.html">Gallery</a></li>
+    <li><a href="feedback.html">Feedback</a></li>
+    <li><a href="subscribe.html">Subscribe</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-header"><h1>About Choc o Lat</h1></div>
+
+<div class="container section">
+
+  <!-- Our Story -->
+  <div class="story-section">
+    <div class="story-text">
+      <h2>Our Story</h2>
+      <p>Founded in 2015, Choc o Lat was born from a passion for creating exceptional chocolate experiences. Our journey began in a small kitchen with a simple mission: to craft the world's finest handmade chocolates.</p>
+      <p>Today, we source premium cacao beans from sustainable farms around the world, working directly with farmers to ensure the highest quality and ethical practices.</p>
+      <p>Every chocolate we create is a labor of love, handcrafted by our expert chocolatiers using traditional techniques combined with innovative flavor combinations.</p>
+    </div>
+    <div class="story-img">
+      <img src="../assets/dessert-display.jpg" alt="Chocolate crafting" />
+    </div>
+  </div>
+
+  <!-- Values -->
+  <div class="grid-3 values-grid">
+    <div class="card value-card">
+      <div class="icon"></div>
+      <h3>Sustainability</h3>
+      <p>We're committed to sustainable practices, from sourcing to packaging. Our chocolates are made with ethically sourced ingredients.</p>
+    </div>
+    <div class="card value-card">
+      <div class="icon"></div>
+      <h3>Quality</h3>
+      <p>We never compromise on quality. Every batch is carefully crafted and tested to ensure perfection.</p>
+    </div>
+    <div class="card value-card">
+      <div class="icon"></div>
+      <h3>Passion</h3>
+      <p>Chocolate is our passion. We pour our hearts into every creation, bringing joy to chocolate lovers worldwide.</p>
+    </div>
+  </div>
+
+  <!-- Team -->
+  <div class="team-section">
+    <h2>Meet Our Team</h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar"></div>
+        <h4>Jean-Pierre Martin</h4>
+        <p>Master Chocolatier</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar"></div>
+        <h4>Maria Santos</h4>
+        <p>Head Pastry Chef</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar"></div>
+        <h4>David Chen</h4>
+        <p>Founder &amp; CEO</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- External Links -->
+  <div class="ext-links-section">
+    <h2>Learn More About Chocolate</h2>
+    <ul class="ext-link-list">
+      <li><a href="https://en.wikipedia.org/wiki/History_of_chocolate" target="_blank" rel="noopener">The History of Chocolate – Wikipedia</a></li>
+      <li><a href="https://www.healthline.com/nutrition/7-health-benefits-dark-chocolate" target="_blank" rel="noopener">The Health Benefits of Dark Chocolate – Healthline</a></li>
+      <li><a href="https://www.theobroma-cacao.org/" target="_blank" rel="noopener">Theobroma – Cacao Conservation Organisation</a></li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><h3>Choc o Lat</h3><p>Premium handcrafted chocolates made with the finest ingredients.</p></div>
+    <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="products.html">Products</a></li><li><a href="about.html">About Us</a></li><li><a href="recipes.html">Gallery</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="footer-social"><h4>Connect With Us</h4><p>Follow us on social media</p></div>
+  </div>
+  <div class="footer-bottom">© 2026 Choc o Lat. All rights reserved.</div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Choc o Lat – Premium Belgian Chocolates</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Age Gate */
+    #age-gate {
+      position: fixed; inset: 0; background: rgba(30,10,0,0.92);
+      z-index: 999; display: none; align-items: center; justify-content: center;
+    }
+    .age-gate-box {
+      background: var(--white); border-radius: 16px; padding: 48px 40px;
+      max-width: 420px; width: 90%; text-align: center; box-shadow: var(--shadow-lg);
+    }
+    .age-gate-box .logo-txt { font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--brown-dark); margin-bottom:8px; }
+    .age-gate-box h2 { font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--text-dark); margin-bottom:10px; }
+    .age-gate-box p { font-size:0.9rem; color:var(--text-mid); margin-bottom:28px; }
+    .age-btn-row { display:flex; gap:14px; justify-content:center; }
+    .age-btn-yes { background:var(--brown-dark); color:#fff; border:none; padding:13px 30px; border-radius:8px; font-size:1rem; font-weight:700; cursor:pointer; }
+    .age-btn-no  { background:var(--bg-light); color:var(--text-dark); border:1px solid var(--border); padding:13px 30px; border-radius:8px; font-size:1rem; cursor:pointer; }
+
+    /* Hero */
+    .hero {
+      background: var(--cream);
+      padding: 80px 24px 72px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-mid);
+      margin-bottom: 32px;
+    }
+
+    /* Clock bar */
+    .clock-bar {
+      background: var(--brown-mid);
+      color: rgba(255,255,255,0.85);
+      text-align: center;
+      font-size: 0.82rem;
+      padding: 8px 20px;
+      letter-spacing: 0.03em;
+    }
+
+    /* Featured products */
+    .featured { padding: 60px 0 40px; }
+
+    .product-card img {
+      width: 100%; height: 200px; object-fit: cover;
+    }
+    .product-card-body { padding: 18px 18px 14px; }
+    .product-card-body h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .product-card-body .desc { font-size: 0.85rem; color: var(--text-light); margin-bottom: 12px; }
+    .product-card-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 18px 16px;
+    }
+    .product-card-foot .price { color: var(--gold); font-weight: 700; font-size: 1rem; }
+    .product-card-foot a { font-size: 0.85rem; color: var(--brown-dark); text-decoration: none; font-weight: 700; }
+    .product-card-foot a:hover { color: var(--gold); }
+
+    /* Why choose */
+    .why-section {
+      background: var(--brown-dark);
+      padding: 56px 24px;
+      text-align: center;
+    }
+    .why-section .section-title { color: var(--gold-light); }
+    .why-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 32px;
+      max-width: 900px; margin: 0 auto;
+    }
+    .why-item .icon { font-size: 2.4rem; margin-bottom: 14px; }
+    .why-item h4 { color: var(--gold-light); font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .why-item p { color: rgba(255,255,255,0.75); font-size: 0.88rem; }
+
+    @media(max-width:768px) {
+      .hero h1 { font-size: 2rem; }
+      .why-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Age Gate -->
+<div id="age-gate">
+  <div class="age-gate-box">
+    <div class="logo-txt">Choc o Lat</div>
+    <h2>Age Verification</h2>
+    <p>Our products contain ingredients that may not be suitable for those under 18. Please confirm your age to continue.</p>
+    <div class="age-btn-row">
+      <button class="age-btn-yes" onclick="confirmAge(true)">I am 18 or over</button>
+      <button class="age-btn-no"  onclick="confirmAge(false)">Under 18</button>
+    </div>
+  </div>
+</div>
+
+<!-- Navigation -->
+<nav>
+  <a href="index.html" class="nav-logo">Choc o Lat</a>
+  <button class="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="recipes.html">Gallery</a></li>
+    <li><a href="feedback.html">Feedback</a></li>
+    <li><a href="subscribe.html">Subscribe</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Clock Bar -->
+<div class="clock-bar"><span id="live-clock"></span></div>
+
+<!-- Hero -->
+<section class="hero">
+  <h1>Welcome to Choc o Lat</h1>
+  <p>Premium handcrafted chocolates made with love</p>
+  <a href="products.html" class="btn-gold">Shop Now</a>
+</section>
+
+<!-- Featured Products -->
+<section class="featured">
+  <div class="container">
+    <h2 class="section-title">Featured Products</h2>
+    <div class="grid-3">
+      <div class="card product-card">
+        <img src="../assets/dark-chocolate-bar.jpg" alt="Dark Chocolate Bar" />
+        <div class="product-card-body">
+          <h3>Dark Chocolate Bar</h3>
+          <p class="desc">Rich 70% cocoa dark chocolate</p>
+        </div>
+        <div class="product-card-foot">
+          <span class="price">£12.99</span>
+          <a href="products.html">View Details →</a>
+        </div>
+      </div>
+      <div class="card product-card">
+        <img src="../assets/chocolate-truffles.jpg" alt="Chocolate Truffles" />
+        <div class="product-card-body">
+          <h3>Chocolate Truffles</h3>
+          <p class="desc">Assorted handmade truffles</p>
+        </div>
+        <div class="product-card-foot">
+          <span class="price">£24.99</span>
+          <a href="products.html">View Details →</a>
+        </div>
+      </div>
+      <div class="card product-card">
+        <img src="../assets/premium-gift-box.jpg" alt="Premium Gift Box" />
+        <div class="product-card-body">
+          <h3>Premium Gift Box</h3>
+          <p class="desc">Luxury chocolate assortment</p>
+        </div>
+        <div class="product-card-foot">
+          <span class="price">£49.99</span>
+          <a href="products.html">View Details →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose -->
+<section class="why-section">
+  <h2 class="section-title">Why Choose Choc o Lat?</h2>
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="icon"></div>
+      <h4>Premium Quality</h4>
+      <p>Made with the finest cocoa beans from around the world</p>
+    </div>
+    <div class="why-item">
+      <div class="icon"></div>
+      <h4>Handcrafted</h4>
+      <p>Each chocolate is carefully crafted by our expert chocolatiers</p>
+    </div>
+    <div class="why-item">
+      <div class="icon"></div>
+      <h4>Natural Ingredients</h4>
+      <p>No artificial flavors or preservatives</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>Choc o Lat</h3>
+      <p>Premium handcrafted chocolates made with the finest ingredients.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="recipes.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-social">
+      <h4>Connect With Us</h4>
+      <p>Follow us on social media</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Choc o Lat. All rights reserved.</div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
+
+

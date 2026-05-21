@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feedback – Choc o Lat</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .feedback-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .feedback-card {
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 40px;
+      margin-bottom: 28px;
+    }
+    .feedback-card .intro {
+      text-align: center;
+      color: var(--text-mid);
+      font-size: 0.92rem;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+    .rating-row { display:flex; gap:8px; margin-bottom:20px; }
+    .star-btn {
+      font-size:1.8rem;
+      background:none;
+      border:none;
+      cursor:pointer;
+      filter:grayscale(1);
+      transition:filter 0.15s, transform 0.15s;
+      line-height:1;
+    }
+    .star-btn.active, .star-btn:hover { filter:grayscale(0); transform:scale(1.15); }
+
+    .success-msg {
+      display:none;
+      background:#e8f5e9;
+      border:1px solid #a5d6a7;
+      border-radius:8px;
+      padding:16px;
+      text-align:center;
+      color:#2e7d32;
+      font-weight:700;
+      margin-top:16px;
+    }
+
+    /* Customer testimonials */
+    .testimonials-card {
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 36px;
+      margin-bottom: 40px;
+    }
+    .testimonials-card h2 { font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--gold); margin-bottom:24px; text-align:center; }
+    .testimonial {
+      border-left: 3px solid var(--gold);
+      padding: 12px 20px;
+      margin-bottom: 20px;
+      background: var(--cream);
+      border-radius: 0 8px 8px 0;
+    }
+    .testimonial blockquote { font-size:0.9rem; color:var(--text-dark); font-style:italic; line-height:1.7; margin-bottom:6px; }
+    .testimonial cite { font-size:0.82rem; color:var(--text-light); font-style:normal; }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">Choc o Lat</a>
+  <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="recipes.html">Gallery</a></li>
+    <li><a href="feedback.html" class="active">Feedback</a></li>
+    <li><a href="subscribe.html">Subscribe</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-header" style="background:var(--cream);">
+  <h1>We Value Your Feedback</h1>
+</div>
+
+<div class="container section">
+  <div class="feedback-wrap">
+
+    <!-- Feedback Form -->
+    <div class="feedback-card">
+      <p class="intro">Your opinion matters to us! Share your thoughts, suggestions, or experiences with Choc o Lat. We read every message and use your feedback to improve our products and services.</p>
+
+      <form id="feedback-form" novalidate>
+        <div class="form-group">
+          <label for="fb-name">Name</label>
+          <input type="text" id="fb-name" placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label for="fb-email">Email</label>
+          <input type="email" id="fb-email" placeholder="your.email@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Overall Rating</label>
+          <div class="rating-row" id="star-row">
+            <button type="button" class="star-btn" data-star="1" onclick="setRating(1)">⭐</button>
+            <button type="button" class="star-btn" data-star="2" onclick="setRating(2)">⭐</button>
+            <button type="button" class="star-btn" data-star="3" onclick="setRating(3)">⭐</button>
+            <button type="button" class="star-btn" data-star="4" onclick="setRating(4)">⭐</button>
+            <button type="button" class="star-btn" data-star="5" onclick="setRating(5)">⭐</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="fb-message">Your Feedback</label>
+          <textarea id="fb-message" placeholder="Tell us what you think..." rows="5"></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;padding:14px;font-size:1rem;">Submit Feedback</button>
+        <div class="success-msg" id="feedback-form-success">🙏 Thank you for your feedback! We really appreciate it.</div>
+      </form>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="testimonials-card">
+      <h2>What Our Customers Say</h2>
+      <div class="testimonial">
+        <blockquote>The best chocolate I've ever tasted! The dark chocolate bar is absolutely divine.</blockquote>
+        <cite>– Sarah M.</cite>
+      </div>
+      <div class="testimonial">
+        <blockquote>I ordered the Premium Gift Box for my wife's birthday and she loved it! Will definitely order again.</blockquote>
+        <cite>– James K.</cite>
+      </div>
+      <div class="testimonial">
+        <blockquote>The truffles are incredible! You can really taste the quality of the ingredients.</blockquote>
+        <cite>– Emily R.</cite>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><h3>Choc o Lat</h3><p>Premium handcrafted chocolates made with the finest ingredients.</p></div>
+    <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="products.html">Products</a></li><li><a href="about.html">About Us</a></li><li><a href="recipes.html">Gallery</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="footer-social"><h4>Connect With Us</h4><p>Follow us on social media</p></div>
+  </div>
+  <div class="footer-bottom">© 2026 Choc o Lat. All rights reserved.</div>
+</footer>
+<script src="js/main.js"></script>
+<script>
+let currentRating = 0;
+function setRating(n) {
+  currentRating = n;
+  document.querySelectorAll('.star-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', i < n);
+  });
+}
+
+document.getElementById('feedback-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name = document.getElementById('fb-name').value.trim();
+  const email = document.getElementById('fb-email').value.trim();
+  const msg = document.getElementById('fb-message').value.trim();
+  if (!name || !email || !msg) {
+    alert('Please fill in all fields before submitting.');
+    return;
+  }
+  document.getElementById('feedback-form-success').style.display = 'block';
+  this.reset();
+  setRating(0);
+});
+</script>
+</body>
+</html>
+
+

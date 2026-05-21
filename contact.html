@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact – Choc o Lat</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+
+    .contact-info-card, .contact-form-card {
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 36px;
+    }
+    .contact-info-card h2, .contact-form-card h2 {
+      font-family:'Playfair Display',serif;
+      font-size: 1.4rem;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+    .contact-info-card .sub-text { font-size:0.88rem; color:var(--text-mid); margin-bottom:24px; line-height:1.6; }
+
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 22px;
+      align-items: flex-start;
+    }
+    .contact-icon {
+      width: 38px; height: 38px;
+      border-radius: 8px;
+      background: var(--cream);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .contact-item-text h4 { font-size:0.88rem; font-weight:700; color:var(--text-dark); margin-bottom:3px; }
+    .contact-item-text p { font-size:0.83rem; color:var(--text-mid); line-height:1.5; }
+
+    .contact-divider { border:none; border-top:1px solid var(--border); margin:24px 0; }
+
+    .follow-label { font-weight:700; font-size:0.88rem; color:var(--text-dark); margin-bottom:12px; }
+
+    /* Map placeholder */
+    .map-placeholder {
+      background: var(--cream);
+      border-radius: 12px;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--text-light);
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      margin-bottom: 40px;
+    }
+    .map-placeholder .map-icon { font-size:2.5rem; }
+
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+
+    .contact-success { display:none; background:#e8f5e9; border:1px solid #a5d6a7; border-radius:8px; padding:14px; text-align:center; color:#2e7d32; font-weight:700; margin-top:14px; }
+
+    @media(max-width:768px){
+      .contact-grid { grid-template-columns:1fr; }
+      .form-row { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">Choc o Lat</a>
+  <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="recipes.html">Gallery</a></li>
+    <li><a href="feedback.html">Feedback</a></li>
+    <li><a href="subscribe.html">Subscribe</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-header"><h1>Contact Us</h1></div>
+
+<div class="container section">
+
+  <div class="contact-grid">
+
+    <!-- Info -->
+    <div class="contact-info-card">
+      <h2>Get In Touch</h2>
+      <p class="sub-text">We'd love to hear from you! Reach out to us through any of the following channels:</p>
+
+      <div class="contact-item">
+        <div class="contact-item-text">
+          <h4>Address</h4>
+          <p>123 Chocolate Avenue<br/>Sweet Valley, CA 90210<br/>United States</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-text">
+          <h4>Phone</h4>
+          <p>+1 (555) 123-4567<br/>Mon–Fri: 9AM – 6PM PST</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-text">
+          <h4>Email</h4>
+          <p>info@chocolat.com<br/>support@chocolat.com</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-text">
+          <h4>Business Hours</h4>
+          <p>Monday – Friday: 9:00 AM – 6:00 PM<br/>Saturday: 10:00 AM – 4:00 PM<br/>Sunday: Closed</p>
+        </div>
+      </div>
+
+      <hr class="contact-divider" />
+      <div class="follow-label">Follow Us</div>
+    </div>
+
+    <!-- Form -->
+    <div class="contact-form-card">
+      <h2>Send Us a Message</h2>
+      <form id="contact-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ct-name">Name</label>
+            <input type="text" id="ct-name" placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label for="ct-email">Email</label>
+            <input type="email" id="ct-email" placeholder="your.email@example.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="ct-subject">Subject</label>
+          <select id="ct-subject">
+            <option value="">Select a subject</option>
+            <option>Product Enquiry</option>
+            <option>Order Support</option>
+            <option>Wholesale</option>
+            <option>Press &amp; Media</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="ct-message">Message</label>
+          <textarea id="ct-message" placeholder="How can we help you?" rows="5"></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;padding:14px;font-size:1rem;">Send Message</button>
+        <div class="contact-success" id="contact-form-success">Message sent! We'll get back to you within 24 hours.</div>
+      </form>
+
+  </div>
+
+  <!-- Map placeholder -->
+  <div class="map-placeholder">
+    <div class="map-icon"></div>
+    <strong>Our Location</strong>
+    <span>123 Chocolate Avenue, Sweet Valley, CA 90210</span>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><h3>Choc o Lat</h3><p>Premium handcrafted chocolates made with the finest ingredients.</p></div>
+    <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="products.html">Products</a></li><li><a href="about.html">About Us</a></li><li><a href="recipes.html">Gallery</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="footer-social"><h4>Connect With Us</h4><p>Follow us on social media</p></div>
+  </div>
+  <div class="footer-bottom">© 2026 Choc o Lat. All rights reserved.</div>
+</footer>
+<script src="js/main.js"></script>
+<script>
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name = document.getElementById('ct-name').value.trim();
+  const email = document.getElementById('ct-email').value.trim();
+  const msg = document.getElementById('ct-message').value.trim();
+  if (!name || !email || !msg) {
+    alert('Please fill in all required fields.');
+    return;
+  }
+  document.getElementById('contact-form-success').style.display = 'block';
+  this.reset();
+});
+</script>
+</body>
+</html>
+
+
